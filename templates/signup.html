@@ -1,0 +1,272 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- SIGNUP SECTION -->
+
+<section class="signup-section">
+
+    <div class="signup-overlay"></div>
+
+    <div class="container">
+
+        <div class="row justify-content-center align-items-center"
+             style="min-height: 100vh;">
+
+            <div class="col-md-5">
+
+                <!-- SIGNUP CARD -->
+
+                <div class="signup-card">
+
+                    <h1 class="text-center mb-3 fw-bold text-danger">
+
+                        OTT Platform
+
+                    </h1>
+
+                    <h3 class="text-center mb-4">
+
+                        Create Account
+
+                    </h3>
+
+                    <!-- FORM -->
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <!-- USERNAME -->
+
+                        <div class="mb-3">
+
+                            <input type="text"
+                                   name="username"
+                                   class="form-control custom-input"
+                                   placeholder="Enter Username"
+                                   required>
+
+                        </div>
+
+                        <!-- EMAIL -->
+
+                        <div class="mb-3">
+
+                            <input type="email"
+                                   name="email"
+                                   class="form-control custom-input"
+                                   placeholder="Enter Email"
+                                   required>
+
+                        </div>
+
+                        <!-- PASSWORD -->
+
+                        <div class="mb-3">
+
+                            <input type="password"
+                                   name="password"
+                                   class="form-control custom-input"
+                                   placeholder="Enter Password"
+                                   required>
+
+                        </div>
+
+                        <!-- CONFIRM PASSWORD -->
+
+                        <div class="mb-4">
+
+                            <input type="password"
+                                   name="confirm_password"
+                                   class="form-control custom-input"
+                                   placeholder="Confirm Password"
+                                   required>
+
+                        </div>
+
+                        <!-- SIGNUP BUTTON -->
+
+                        <button type="submit"
+                                class="btn btn-danger w-100 signup-btn">
+
+                            Sign Up
+
+                        </button>
+
+                    </form>
+
+                    <!-- LOGIN LINK -->
+
+                    <div class="mt-4 text-center">
+
+                        <p class="text-secondary">
+
+                            Already have an account?
+
+                            <a href="/login/"
+                               class="text-white text-decoration-none fw-bold">
+
+                               Sign In
+
+                            </a>
+
+                        </p>
+
+                    </div>
+
+                    <!-- EXTRA INFO -->
+
+                    <p class="small text-secondary mt-3 text-center">
+
+                        By signing up, you agree to our
+                        Terms of Service and Privacy Policy.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CSS -->
+
+<style>
+
+/* BODY */
+
+body{
+    background-color: #000;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.signup-section{
+
+    position: relative;
+
+    min-height: 100vh;
+
+    background:
+
+    linear-gradient(
+        rgba(0,0,0,0.75),
+        rgba(0,0,0,0.85)
+    ),
+
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop');
+
+    background-size: cover;
+
+    background-position: center;
+}
+
+/* OVERLAY */
+
+.signup-overlay{
+
+    position: absolute;
+
+    width: 100%;
+
+    height: 100%;
+
+    top: 0;
+
+    left: 0;
+}
+
+/* CARD */
+
+.signup-card{
+
+    position: relative;
+
+    z-index: 2;
+
+    background: rgba(0,0,0,0.80);
+
+    padding: 55px;
+
+    border-radius: 10px;
+
+    color: white;
+
+    box-shadow: 0px 0px 30px rgba(0,0,0,0.8);
+}
+
+/* INPUT */
+
+.custom-input{
+
+    background: #333;
+
+    border: none;
+
+    color: white;
+
+    padding: 14px;
+
+    border-radius: 5px;
+}
+
+.custom-input:focus{
+
+    background: #444;
+
+    color: white;
+
+    box-shadow: none;
+
+    border: 1px solid #e50914;
+}
+
+/* PLACEHOLDER */
+
+.custom-input::placeholder{
+
+    color: #bbb;
+}
+
+/* BUTTON */
+
+.signup-btn{
+
+    background: #e50914;
+
+    border: none;
+
+    padding: 12px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.signup-btn:hover{
+
+    background: #b20710;
+
+    transform: scale(1.02);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .signup-card{
+
+        padding: 35px;
+    }
+
+}
+
+</style>
+
+{% endblock %}

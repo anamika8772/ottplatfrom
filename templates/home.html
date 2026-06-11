@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="hero-section d-flex align-items-center">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <h1 class="display-3 fw-bold mb-3">
+                    Unlimited Movies,
+                    TV Shows & More
+                </h1>
+
+                <p class="lead mb-4">
+
+                    Watch anywhere.
+                    Cancel anytime.
+
+                </p>
+
+                <a href="#movies-section"
+                   class="btn btn-danger btn-lg me-3 px-4">
+
+                    ▶ Watch Now
+
+                </a>
+
+                <a href="/signup/"
+                   class="btn btn-light btn-lg px-4">
+
+                    Join Now
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TRENDING MOVIES -->
+
+<div class="container mt-5"
+     id="movies-section">
+
+    <h2 class="mb-4 fw-bold">
+        Trending Movies
+    </h2>
+
+    <div class="row">
+
+        {% for movie in movies %}
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card bg-dark text-white movie-card border-0">
+
+                <div class="movie-image-container">
+
+                    <img src="{{ movie.thumbnail.url }}"
+                         class="card-img-top movie-img">
+
+                    <div class="movie-overlay">
+
+                        <a href="/movie/{{ movie.id }}/"
+                           class="btn btn-danger">
+
+                           Watch Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="card-body">
+
+                    <h5 class="fw-bold">
+                        {{ movie.title }}
+                    </h5>
+
+                    <p class="text-secondary">
+
+                        {{ movie.category }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- STYLES -->
+
+<style>
+
+/* BODY */
+
+body{
+    background-color: #000;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* HERO SECTION */
+
+.hero-section{
+    position: relative;
+    height: 100vh;
+    background:
+        linear-gradient(to top,
+        rgba(0,0,0,1),
+        rgba(0,0,0,0.4)),
+        url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+}
+
+/* DARK OVERLAY */
+
+.hero-overlay{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+    position: relative;
+    z-index: 2;
+}
+
+/* MOVIE CARDS */
+
+.movie-card{
+    background: #111;
+    transition: 0.4s;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.movie-card:hover{
+    transform: scale(1.05);
+    box-shadow: 0px 0px 25px rgba(255,0,0,0.6);
+}
+
+/* MOVIE IMAGE */
+
+.movie-image-container{
+    position: relative;
+    overflow: hidden;
+}
+
+.movie-img{
+    height: 350px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.movie-card:hover .movie-img{
+    transform: scale(1.1);
+}
+
+/* MOVIE OVERLAY */
+
+.movie-overlay{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.movie-card:hover .movie-overlay{
+    opacity: 1;
+}
+
+/* BUTTON */
+
+.btn-danger{
+    background: #e50914;
+    border: none;
+}
+
+.btn-danger:hover{
+    background: #b20710;
+}
+
+/* HEADING */
+
+h2{
+    color: white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .hero-section{
+        height: 80vh;
+        text-align: center;
+    }
+
+    .display-3{
+        font-size: 2.5rem;
+    }
+
+}
+
+</style>
+
+{% endblock %}
